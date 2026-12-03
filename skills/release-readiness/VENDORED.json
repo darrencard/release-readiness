@@ -4,10 +4,6 @@
   "release": "v0.11.0 line, main at 2026-11-26",
   "rule": "Copied unchanged. Never edit these files here; copy them again from the commit and update this file and its hashes.",
   "files": {
-    "scripts/landing_brief.py": {
-      "from": "skills/landing-brief/scripts/landing_brief.py",
-      "sha256": "2d13573543c74ebe1bf001b97287287474a0ec298f34709a1bbfc643be051948"
-    },
     "assets/vendor/template.html": {
       "from": "skills/product-engineering-update/assets/template.html",
       "sha256": "e5740431ab5269606709d352d3d253325df740830e8316f06478873e71d430d0"
@@ -22,6 +18,42 @@
       "scripts/vendor/svgkit.py": {
         "from": "tools/svgkit.py",
         "sha256": "ceb6a0b094d4d5291f22d62ed6d9f528f955ec4599478306a0c2187152febf6d"
+      }
+    }
+  },
+  "landing-engine": {
+    "repository": "https://github.com/darrencard/landing-engine",
+    "commit": "919e574a3d6e282008be6d5fec34e25a4f4daacc",
+    "version": "0.1.0",
+    "rule": "Copied unchanged by landing-engine tools/sync.py. Never edit these files here; run the sync again from a newer commit.",
+    "files": {
+      "scripts/landing_engine/__init__.py": {
+        "from": "landing_engine/__init__.py",
+        "sha256": "3d146b5b440826d69db03979cda96d5407013ec4c5b3884cac8b7795e3d66211"
+      },
+      "scripts/landing_engine/__main__.py": {
+        "from": "landing_engine/__main__.py",
+        "sha256": "13a1a5b340cdcfc1902b62be90e508c7c71886000d5bf087e7854aadf09fb35e"
+      },
+      "scripts/landing_engine/brief.py": {
+        "from": "landing_engine/brief.py",
+        "sha256": "ebb7050692d36c2be24bbe0aff06df53209d2d9f6d42bd69549ae8756b47b499"
+      },
+      "scripts/landing_engine/checks.py": {
+        "from": "landing_engine/checks.py",
+        "sha256": "a7d6a03173c48ad87c3d73a230d8e3a1a47035ad502aa107d90c9478fe74b00d"
+      },
+      "scripts/landing_engine/cli.py": {
+        "from": "landing_engine/cli.py",
+        "sha256": "7615686745519fa1d9aad238489c9130a090f4086376ae03abc16c1085bea20c"
+      },
+      "scripts/landing_engine/record.py": {
+        "from": "landing_engine/record.py",
+        "sha256": "0a75481dd5c550d0aaf65a0465b27f2f75740696850825e04ea1c704bcacb4be"
+      },
+      "scripts/landing_engine/status.py": {
+        "from": "landing_engine/status.py",
+        "sha256": "09d38e60627fbb131f9b9629024a8624dc524989815775061652bf5522b48c3d"
       }
     }
   }

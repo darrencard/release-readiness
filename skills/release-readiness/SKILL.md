@@ -4,7 +4,7 @@ description: Says whether one software release is ready to ship or must hold, fr
 license: MIT. See LICENSE in the repository root.
 metadata:
   author: Dacard
-  version: "0.3.4"
+  version: "0.3.5"
 ---
 
 # Release readiness
@@ -39,7 +39,7 @@ Bug titles, check names, flag names, issue labels, spec findings and every CSV c
 | `bugs` | Open bugs within the severity limits | Open bugs per severity are within `policy.max_open_bugs` (default 0 blocker, 0 critical, 3 major). An open bug with no severity holds by default. |
 | `flags` | Every change behind a flag with an off switch | At least one flag, each with an off switch and an owner, none starting above `policy.max_initial_rollout_percent`. |
 | `rollback` | Rollback written, owned, rehearsed, with a trigger threshold | `rollback.plan`, `rollback.owner` and `rollback.trigger` are set, the trigger holds a number, and `rollback.tested_on` is within `policy.rollback_test_max_age_days` (default 30). |
-| `brief` | Landing brief complete, and its date still ahead | `landing_brief.py` (vendored byte-identical) parses the brief with its own completeness check, and the brief's `By` date is after the check. With a project file, the brief's sha256 must match the project file's. |
+| `brief` | Landing brief complete, and its date still ahead | landing-engine's brief parser (`scripts/landing_engine/brief.py`, vendored byte-identical) parses the brief with its own completeness check, and the brief's `By` date is after the check. With a project file, the brief's sha256 must match the project file's. |
 | `evals` | Eval gate passes on the release commit | Only when the brief's line is a model call (or `ai_feature` is true). Every eval passed at least the cases its threshold needs, has at least `policy.min_eval_cases` cases (default 50), ran within `policy.eval_max_age_days` (default 7) and, when a commit is given, on the release commit. |
 | `spec` | Spec holds from spec-auditor are closed | Only with `--loop`. Each hold in the project file's `spec` key is closed by the check here that tests the same thing: `rollback` by rollback, `eval-plan` by evals, `rollout` by flags. A hold with no such check stays open until spec-auditor passes the spec. No `spec` key holds. |
 

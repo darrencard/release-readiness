@@ -43,10 +43,10 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import landing_brief  # noqa: E402  (vendored byte-identical; see VENDORED.json)
 import loop  # noqa: E402
+from landing_engine import brief as landing_brief  # noqa: E402  (landing-engine, vendored unchanged; see VENDORED.json)
 
-VERSION = "0.3.4"
+VERSION = "0.3.5"
 TOOL = f"release-readiness {VERSION}"
 READY = "ready to ship"
 HOLD = "hold"

@@ -1,16 +1,13 @@
 #!/usr/bin/env python3
-"""Read a landing brief from a Linear project description, and draft the project update it implies.
+"""The landing brief: parse it from a Linear project description, and draft the project update it implies.
 
-Usage:
-  python3 scripts/landing_brief.py check project.md          # parse the brief, or say what is wrong with it
-  python3 scripts/landing_brief.py update project.md --current 46 --prior 41 --as-of 2026-11-23
-                                                           # draft a project update: landed, watch or stalled
-  python3 scripts/landing_brief.py update project.json --current 46 --json
-                                                           # the same, as JSON with the Linear health value
+Moved from product-engineering-update skills/landing-brief/scripts/landing_brief.py (sha256 2d13573543c7...,
+v0.11.1, commit 6e0e922). The format, the error messages and the functions are unchanged; only the command line
+moved, to `python3 -m landing_engine brief check|update`.
 
 The input is a Markdown file holding the project description, or the JSON Linear returns for one
 project (its description or content field is read). The brief is the section under a heading named
-"Landing brief", written as "Key: value" lines (see assets/project-template.md):
+"Landing brief", written as "Key: value" lines:
 
   the problem         Problem
   definition of good  Metric, Bar, Better (higher or lower), By (YYYY-MM-DD)
@@ -21,26 +18,22 @@ project (its description or content field is read). The brief is the section und
 
 A brief with any missing, unknown, repeated or unreadable part is refused whole, with every problem listed.
 
-The status rule is the same as the Product & Technology Leader Report's (draft.status_for):
+status_for is the simple update rule (the Leader Report's draft.status_for): it reads two values and a bar, not
+the brief's date. The bet's status in the loop record comes from landing_engine.status, did-it-land's rule, which
+calls status_for only before the date has passed.
   landed   the bar is met
   watch    not there, moving the right way; or no prior value yet
   stalled  not there, and flat or moving the wrong way
 
-This script reads a file and prints text. It makes no network calls; posting to Linear is the agent's
-job, through the Linear connector, after the person confirms. This file is kept identical in the
-landing-brief and product-engineering-update skills, and the tests check that.
-
-Standard library only. Runs on Python 3.9 or later.
+Nothing here makes a network call. Standard library only.
 """
 
 from __future__ import annotations
 
-import argparse
 import datetime
 import json
 import re
-import sys
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -262,36 +255,3 @@ def draft_update(brief: Brief, current: float, prior: float | None, as_of: str |
         ]
     )
     return {"status": status, "health": HEALTH[status], "body": body}
-
-
-def main() -> int:
-    ap = argparse.ArgumentParser(description="Read a landing brief and draft the project update it implies.")
-    ap.add_argument("command", choices=["check", "update"])
-    ap.add_argument("path", help="a Markdown file with the project description, or Linear's JSON for the project")
-    ap.add_argument("--current", type=float, help="update: the metric's value now, from the team's own data")
-    ap.add_argument("--prior", type=float, help="update: the value at the last reading; leave it out when there is none")
-    ap.add_argument("--as-of", help="update: today's date, YYYY-MM-DD, to say when the date has passed")
-    ap.add_argument("--json", action="store_true", help="update: print status, Linear health and body as JSON")
-    args = ap.parse_args()
-    try:
-        brief = parse(description_of(Path(args.path)))
-        if args.as_of:
-            datetime.date.fromisoformat(args.as_of)
-    except BriefError as e:
-        raise SystemExit(f"landing_brief: {e}") from None
-    except ValueError:
-        raise SystemExit(f"landing_brief: --as-of is {args.as_of!r}. Write it as YYYY-MM-DD.") from None
-    if args.command == "check":
-        print(json.dumps(asdict(brief), indent=2, ensure_ascii=False))
-        print("landing_brief: the brief is complete.", file=sys.stderr)
-        return 0
-    if args.current is None:
-        raise SystemExit("landing_brief: update needs --current, the metric's value now. Never estimate it.")
-    update = draft_update(brief, args.current, args.prior, args.as_of)
-    print(json.dumps(update, indent=2, ensure_ascii=False) if args.json else update["body"])
-    print("landing_brief: this is a draft. Show it to the person; post it only after they confirm.", file=sys.stderr)
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
