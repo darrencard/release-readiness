@@ -48,7 +48,7 @@ Step 03 (Build) of the Landing Loop.
 
 | Reads | Writes |
 |---|---|
-| The landing brief the project file names, parsed by the Leader Report's `landing_brief.py` (vendored byte-identical) with its own completeness check | The `release` key of `landing/<bet>.json`, and no other key |
+| The landing brief the project file names, parsed by landing-engine's brief parser (vendored byte-identical in `scripts/landing_engine/`) with its own completeness check | The `release` key of `landing/<bet>.json`, and no other key |
 | The project file's `spec` key: each hold spec-auditor raised closes only when the check here that tests the same thing is ready | One HTML page in the Leader Report style, and its Markdown twin |
 | CI checks, commit statuses, branch protection and open bugs, live through `gh` (`from_gh.py`); CSV exports as the fallback | `readiness.json`, which `validate.py` checks a release note against |
 | `release.json` (owners, rollback, waivers, policy), `flags.csv` and, for a model call, `evals.csv` | |
@@ -70,13 +70,13 @@ It reads no key that comes after `release` in the project file. The words are th
 ```json
 {
   "release": {
-    "tool": "release-readiness 0.3.4",
+    "tool": "release-readiness 0.3.5",
     "as_of": "2026-09-05",
     "release": "Acme quote drafting v1.0",
     "commit": "5e1c0a9d3b72f4e8",
     "readiness": "ready to ship",
     "counts": {
-      "ready": {"value": 6, "unit": "checks ready to ship", "source": "release-readiness 0.3.4: count of the checks above; examples/acme/inputs/release.json",
+      "ready": {"value": 6, "unit": "checks ready to ship", "source": "release-readiness 0.3.5: count of the checks above; examples/acme/inputs/release.json",
                 "window": {"from": "2026-09-05", "to": "2026-09-05"}, "as_of": "2026-09-05"}
     },
     "checks": [
